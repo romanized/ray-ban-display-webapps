@@ -1,0 +1,11 @@
+{
+  "name": "Compass",
+  "short_name": "Compass",
+  "description": "A compass HUD for Meta Ray-Ban Display glasses",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": []
+}

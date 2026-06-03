@@ -1,0 +1,11 @@
+{
+  "name": "Snake HUD",
+  "short_name": "Snake",
+  "description": "Classic Snake game for Meta Ray-Ban Display glasses",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": []
+}

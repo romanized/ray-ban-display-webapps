@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=600, height=600, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#000000">
+  <title>Weather HUD</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <div id="app">
+
+    <!-- Loading state -->
+    <div id="view-loading" class="view active">
+      <div class="loading-container">
+        <div class="loading-ring"></div>
+        <div class="loading-label">ACQUIRING SIGNAL</div>
+      </div>
+    </div>
+
+    <!-- Error state -->
+    <div id="view-error" class="view">
+      <div class="error-container">
+        <div class="error-icon">!</div>
+        <div class="error-title">NO DATA</div>
+        <div class="error-detail" id="error-message">Connection failed</div>
+        <div class="error-action">ENTER to retry</div>
+      </div>
+    </div>
+
+    <!-- Main current weather view -->
+    <div id="view-main" class="view">
+      <div class="hud-frame">
+        <!-- Top bar -->
+        <div class="top-bar">
+          <div class="location" id="location-name">---</div>
+          <div class="timestamp" id="last-updated">--:--</div>
+        </div>
+
+        <!-- Primary reading -->
+        <div class="primary-block">
+          <div class="temp-row">
+            <span class="temp-value" id="temp-current">--</span>
+            <span class="temp-unit">&deg;</span>
+          </div>
+          <div class="condition-row">
+            <span class="condition-icon" id="condition-icon"></span>
+            <span class="condition-label" id="condition-label">---</span>
+          </div>
+        </div>
+
+        <!-- Separator -->
+        <div class="hud-separator"></div>
+
+        <!-- Secondary readings -->
+        <div class="secondary-block">
+          <div class="metric">
+            <div class="metric-label">FEELS LIKE</div>
+            <div class="metric-value" id="feels-like">--&deg;</div>
+          </div>
+          <div class="metric-divider"></div>
+          <div class="metric">
+            <div class="metric-label">WIND</div>
+            <div class="metric-value"><span id="wind-speed">--</span> <span class="metric-small">km/h</span> <span id="wind-dir" class="wind-arrow"></span></div>
+          </div>
+          <div class="metric-divider"></div>
+          <div class="metric">
+            <div class="metric-label">HUMIDITY</div>
+            <div class="metric-value"><span id="humidity">--</span><span class="metric-small">%</span></div>
+          </div>
+        </div>
+
+        <!-- Bottom status -->
+        <div class="bottom-bar">
+          <span class="nav-hint">&darr; FORECAST</span>
+          <span class="view-indicator">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Forecast view -->
+    <div id="view-forecast" class="view">
+      <div class="hud-frame">
+        <!-- Top bar -->
+        <div class="top-bar">
+          <div class="location" id="forecast-location">---</div>
+          <div class="view-title">5-DAY FORECAST</div>
+        </div>
+
+        <!-- Separator -->
+        <div class="hud-separator" style="margin-top: 8px;"></div>
+
+        <!-- Forecast cards -->
+        <div class="forecast-row" id="forecast-cards">
+          <!-- Filled by JS -->
+        </div>
+
+        <!-- Bottom status -->
+        <div class="bottom-bar">
+          <span class="nav-hint">&uarr; CURRENT</span>
+          <span class="view-indicator">
+            <span class="dot"></span>
+            <span class="dot active"></span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

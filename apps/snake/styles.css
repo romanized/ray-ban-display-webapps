@@ -1,0 +1,124 @@
+/* ============================================
+   Snake HUD - Meta Ray-Ban Display Web App
+   Viewport: 600x600px | Dark theme | D-pad only
+   ============================================ */
+
+/* Reset */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Fixed viewport, no scrolling */
+html, body {
+  width: 600px;
+  height: 600px;
+  overflow: hidden;
+  font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+  font-size: 16px;
+  line-height: 1.4;
+  background-color: #000000;
+  color: #FFFFFF;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#app {
+  width: 600px;
+  height: 600px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Game canvas */
+#game {
+  display: block;
+  width: 600px;
+  height: 600px;
+}
+
+/* Score HUD - top left */
+#hud {
+  position: absolute;
+  top: 16px;
+  left: 20px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+#score {
+  font-size: 32px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 0 12px rgba(0, 255, 136, 0.4);
+  letter-spacing: 0.04em;
+}
+
+/* Overlay screens (start / game over) */
+#overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.85);
+  transition: opacity 0.3s ease;
+}
+
+#overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#overlay-content {
+  text-align: center;
+}
+
+#overlay-title {
+  font-size: 56px;
+  font-weight: 800;
+  color: #00ff88;
+  letter-spacing: 0.08em;
+  text-shadow: 0 0 30px rgba(0, 255, 136, 0.5), 0 0 60px rgba(0, 255, 136, 0.2);
+  margin-bottom: 24px;
+}
+
+#overlay-sub {
+  font-size: 20px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 0.06em;
+}
+
+/* Pause indicator */
+#pause-indicator {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 15;
+  font-size: 40px;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.6);
+  letter-spacing: 0.12em;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+  transition: opacity 0.2s ease;
+}
+
+#pause-indicator.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Hide scrollbars */
+::-webkit-scrollbar {
+  display: none;
+}
+
+* {
+  scrollbar-width: none;
+}
